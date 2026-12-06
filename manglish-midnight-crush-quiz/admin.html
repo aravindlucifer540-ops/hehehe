@@ -48,15 +48,16 @@
   import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
   import { getFirestore, collection, getDocs, query, orderBy, limit } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 
-  // Replace these placeholder values with the Firebase Web App config.
-  const firebaseConfig = {
-    apiKey: "PASTE_API_KEY",
-    authDomain: "PASTE_PROJECT_ID.firebaseapp.com",
-    projectId: "PASTE_PROJECT_ID",
-    storageBucket: "PASTE_STORAGE_BUCKET",
-    messagingSenderId: "PASTE_MESSAGING_SENDER_ID",
-    appId: "PASTE_APP_ID"
-  };
+  
+const firebaseConfig = {
+  apiKey: "AIzaSyCUc-HQ7cYdXuyUg9Ay1DucCNEooRriQYg",
+  authDomain: "manglish-crush-quiz.firebaseapp.com",
+  projectId: "manglish-crush-quiz",
+  storageBucket: "manglish-crush-quiz.firebasestorage.app",
+  messagingSenderId: "416156174901",
+  appId: "1:416156174901:web:141ac0d531b29a964cbf7c"
+};
+
 
   const app = initializeApp(firebaseConfig);
   const auth = getAuth(app);
