@@ -1,0 +1,16 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /crushQuizResponses/{responseId} {
+      allow create: if request.resource.data.keys().hasAll([
+        'answers', 'finalAnswer', 'submittedAt', 'version', 'createdAt'
+      ])
+      && request.resource.data.answers is list
+      && request.resource.data.answers.size() == 10
+      && request.resource.data.finalAnswer is string
+      && request.resource.data.finalAnswer.size() <= 80
+      && request.resource.data.version == 1;
+      allow read, update, delete: if false;
+    }
+  }
+}

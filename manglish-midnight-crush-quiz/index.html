@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090910">
+<title>Oru Cheriya Secret... ❤️</title>
+<style>
+:root{--bg:#090910;--panel:#151522;--pink:#ff5d91;--pink2:#ffabc5;--muted:#aaa8bd;--white:#faf7ff;--line:#ffffff1c}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--white);font-family:Inter,system-ui,Segoe UI,sans-serif;background:radial-gradient(ellipse at 50% 0%,#3a2045 0%,#151222 38%,var(--bg) 78%);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;background-image:radial-gradient(1px 1px at 12% 18%,#fff 99%,transparent),radial-gradient(1px 1px at 78% 12%,#fff 99%,transparent),radial-gradient(2px 2px at 35% 70%,#fff 99%,transparent),radial-gradient(1px 1px at 88% 78%,#fff 99%,transparent),radial-gradient(1px 1px at 58% 43%,#fff 99%,transparent);background-size:280px 240px}
+main{width:min(680px,calc(100% - 30px));margin:auto;padding:48px 0;position:relative}.top{text-align:center;color:var(--pink2);font-size:.75rem;letter-spacing:.22em;text-transform:uppercase}
+h1{text-align:center;font-size:clamp(2.5rem,9vw,4.5rem);line-height:1;letter-spacing:-.06em;margin:18px 0}h1 span{color:var(--pink)}
+.sub{text-align:center;color:var(--muted);line-height:1.7;max-width:500px;margin:0 auto}
+.card{margin:30px auto 0;padding:clamp(22px,5vw,34px);border:1px solid var(--line);border-radius:26px;background:linear-gradient(145deg,#191829ed,#10101bed);box-shadow:0 24px 90px #0009;backdrop-filter:blur(14px)}
+.tag{color:var(--pink2);font-size:.75rem;letter-spacing:.16em;text-transform:uppercase}.hidden{display:none!important}
+h2{font-size:1.5rem;margin:10px 0}p{color:#c5c1d2;line-height:1.65}
+button{font:inherit;cursor:pointer}.primary{width:100%;border:0;border-radius:14px;padding:15px;background:linear-gradient(100deg,#ff4f87,#d94b9c);color:#fff;font-weight:750;box-shadow:0 10px 30px #ff4f8730;transition:.2s}.primary:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.ghost{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#ffffff08;color:#ddd9e9}.actions{display:flex;gap:10px;margin-top:24px}.actions>*{flex:1}
+.qcount{font-size:.8rem;color:var(--muted)}.bar{height:5px;background:#ffffff14;border-radius:99px;overflow:hidden;margin:8px 0 24px}.fill{height:100%;background:linear-gradient(90deg,var(--pink),#b57bff);width:0;transition:width .3s}
+.question{font-size:1.45rem;line-height:1.35;margin:12px 0 22px}.choices{display:grid;gap:11px}.choice{text-align:left;width:100%;padding:16px;border:1px solid var(--line);border-radius:15px;background:#ffffff07;color:var(--white);transition:.18s}.choice:hover{border-color:#ff79a9aa;background:#ff5d9112;transform:translateY(-1px)}.choice.selected{border-color:var(--pink);background:#ff5d911c;box-shadow:inset 0 0 0 1px #ff5d9144}
+.note{font-size:.82rem;color:#9692a8;margin-top:18px}.status{font-size:.82rem;color:var(--muted);margin-top:12px;min-height:1.2em}.center{text-align:center}.big{font-size:3rem;margin:4px 0 12px}.pill{display:inline-block;padding:7px 11px;border:1px solid #ff7ba344;border-radius:99px;color:var(--pink2);font-size:.75rem}.footer{text-align:center;color:#777488;font-size:.75rem;margin:24px 0 0}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body><main>
+<div class="top">✦ oru cheriya mystery ✦</div>
+<h1>Hey you,<br><span>oru question</span> undu.</h1>
+<p class="sub">Kurachu fun questions aanu. Correct answer onnum illa — ninakku thonnunnathu honestly choose cheythal mathi. Ready aano? 👀</p>
+
+<section class="card" id="intro">
+<div class="tag">Secret quiz · 2 minutes</div>
+<h2>Detective aavan ready aano? 🤭</h2>
+<p>Overthink cheyyanda! Just choose what feels right. Pressure onnum illa — ishtamillatha question skip cheyyam.</p>
+<button class="primary" id="start">Okay, thudangam ✨</button>
+<p class="note">Ninte answers submit cheyyumbol mathram aanu send aavuka.</p>
+</section>
+
+<section class="card hidden" id="quiz">
+<div class="qcount" id="count"></div><div class="bar"><div class="fill" id="fill"></div></div>
+<div class="tag">Honest aayittu parayane… 👀</div><h2 class="question" id="prompt"></h2>
+<div class="choices" id="options"></div>
+<div class="actions"><button class="ghost" id="back">Back</button><button class="primary" id="next" disabled>Next →</button></div>
+</section>
+
+<section class="card hidden" id="final">
+<div class="tag">Last question, promise!</div><h2>Oru last kaaryam… 💌</h2>
+<p>Ivide quiz create cheytha aalodu kurachu koodi samsarikkaan ninakku interest undo?</p>
+<div class="choices" id="finalOptions">
+<button class="choice" data-value="Yes, let's talk more">Undu, samsarikkam ❤️</button>
+<button class="choice" data-value="Maybe, let's see">Maybe… nokkaam 🤭</button>
+<button class="choice" data-value="Friends is better">Friends aayi irikkam 🙂</button>
+<button class="choice" data-value="No, thank you">Venda, but quiz cute aayirunnu 😂</button>
+</div>
+<button class="primary" id="send" disabled style="margin-top:20px">Ente answers ayakkam 💌</button><div class="status" id="status" role="status"></div>
+<p class="note">Name, number, email onnum chodikkunnilla. Comfortable aayittullathu mathram share cheyyuka.</p>
+</section>
+
+<section class="card hidden center" id="thanks">
+<div class="big">💖</div><span class="pill">Answers received</span><h2>Thank you, kutty!</h2>
+<p id="thanksText">Ninte answers kitti. Quiz undakkiya aal ippo chirikkunnundavum. 😊</p>
+<p class="note">Honest aayathinu thanks. Ninte answer enthaayalum athu respect cheyyum.</p>
+</section>
+<div class="footer">made with kurachu curiosity & courage ✦</div></main>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+import {getFirestore,collection,addDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+/* Firebase setup:
+   Create a Firebase project, add a Web App, create Firestore,
+   then replace these placeholder values with your web app config.
+*/
+const firebaseConfig={
+ apiKey:"PASTE_YOUR_FIREBASE_API_KEY",
+ authDomain:"YOUR_PROJECT_ID.firebaseapp.com",
+ projectId:"YOUR_PROJECT_ID",
+ storageBucket:"YOUR_PROJECT_ID.appspot.com",
+ messagingSenderId:"YOUR_MESSAGING_SENDER_ID",
+ appId:"YOUR_FIREBASE_APP_ID"
+};
+let db=null;
+if(firebaseConfig.apiKey!=="PASTE_YOUR_FIREBASE_API_KEY"){
+ try{db=getFirestore(initializeApp(firebaseConfig));}catch(e){console.error(e);}
+}
+const questions=[
+ {q:"Oru particular person message ayakkumbol automatic smile vararundo?",a:["Always! ❤️","Sometimes 🤭","Illa, njan cool aanu 😎","Depends aaraanu message ayakkunnathu 👀"]},
+ {q:"Ninakku oraalodu crush undenkil usually entha cheyyuka?",a:["Direct aayi samsarikkum 😌","Instagram profile nokkum… kurachu thavana 😂","Best friend-inodu parayum 🤫","Onnum ariyikkilla, secret aakki vekkum 🤐"]},
+ {q:"Oru aalude ethu quality aanu first attract cheyyuka?",a:["Smile 😊","Voice 🎧","Eyes 👀","Personality ✨"]},
+ {q:"Late night-il oraalodu samsarichu time pokunnathu ariyathe irunnittundo?",a:["Yes, kore thavana 🌙","Once or twice 🤭","Illa","Aal aaranennu depend cheyyum"]},
+ {q:"Ninte crush sudden aayi 'I miss you' ennu paranjal?",a:["Njanum miss cheyyunnu ennu parayum 🥹","Chumma chirikkum ❤️","Enthina ippo ingane parayunne? 😂","Reply type cheythu delete cheyyum 😭"]},
+ {q:"Mazhayathu oru chai date aano, atho midnight long conversation aano?",a:["Chai date ☕","Midnight talk 🌌","Randum venam!","Person koode undenkil anything is fine ❤️"]},
+ {q:"Friendship love aayi maarumennu ninakku thonnunnundo?",a:["Definitely! ❤️","Maybe, connection nallathaanenkil","Depends on timing","Enikku friendship friendship aayi thanne mathi"]},
+ {q:"Ninakku ippo aarenkilum crush undo?",a:["Undu 🙈","Maybe… secret aanu 🤭","Illa","Parayaan pattilla 😂"]},
+ {q:"Ninte crush ninne ishtamaanennu paranjaal enthu cheyyum?",a:["Happy aayi yes parayum ❤️","Kurachu time edukkum","First best friend-inodu parayum 😂","Friends aayi irikkaam"]},
+ {q:"Ivide oraal ninne secretly ishtappedunnundennu paranjaal ariyan thalparyam undo?",a:["Definitely! Aaraanu? 👀","Enikku oru doubt undu 🤭","Cute aanu, tell me more ❤️","Venda, secret aayi irikkatte 😂"]}
+];
+let index=0,answers=[],finalAnswer="";
+const el=id=>document.getElementById(id);
+function show(id){["intro","quiz","final","thanks"].forEach(x=>el(x).classList.toggle("hidden",x!==id));}
+function render(){
+ const item=questions[index];el("count").textContent=`Question ${index+1} of ${questions.length}`;
+ el("fill").style.width=`${((index+1)/questions.length)*100}%`;el("prompt").textContent=item.q;el("options").innerHTML="";
+ item.a.forEach((label,i)=>{const b=document.createElement("button");b.className="choice"+(answers[index]===i?" selected":"");b.textContent=label;b.onclick=()=>{answers[index]=i;refresh();};el("options").appendChild(b);});
+ el("back").disabled=index===0;el("next").disabled=answers[index]===undefined;el("next").textContent=index===questions.length-1?"Continue →":"Next →";
+}
+function refresh(){[...el("options").children].forEach((b,i)=>b.classList.toggle("selected",answers[index]===i));el("next").disabled=answers[index]===undefined;}
+el("start").onclick=()=>{show("quiz");render();};
+el("back").onclick=()=>{if(index>0){index--;render();}};
+el("next").onclick=()=>{if(answers[index]===undefined)return;if(index<questions.length-1){index++;render();}else show("final");};
+[...el("finalOptions").children].forEach(b=>b.onclick=()=>{finalAnswer=b.dataset.value;[...el("finalOptions").children].forEach(x=>x.classList.toggle("selected",x===b));el("send").disabled=false;});
+el("send").onclick=async()=>{
+ const btn=el("send");btn.disabled=true;btn.textContent="Sending…";el("status").textContent="";
+ const payload={answers:questions.map((q,i)=>({question:q.q,answer:q.a[answers[i]]})),finalAnswer,submittedAt:new Date().toISOString(),version:1};
+ try{
+  if(db){await addDoc(collection(db,"crushQuizResponses"),{...payload,createdAt:serverTimestamp()});el("thanksText").textContent="Ninte answers kitti. Quiz undakkiya aal ippo chirikkunnundavum. 😊";}
+  else{const old=JSON.parse(localStorage.getItem("crushQuizDemoResponses")||"[]");old.push(payload);localStorage.setItem("crushQuizDemoResponses",JSON.stringify(old));el("thanksText").textContent="Ithu local demo aanu. Answers ee browser-il mathram save aayi. Vere device-il ninnum answers receive cheyyan Firebase connect cheyyanam.";}
+  show("thanks");
+ }catch(e){console.error(e);el("status").textContent="Send aayilla. Internet/Firebase settings check cheythu veendum try cheyyu.";btn.disabled=false;btn.textContent="Try again 💌";}
+};
+</script></body></html>
